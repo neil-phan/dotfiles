@@ -195,9 +195,16 @@ Singleton {
         const index = root.list.findIndex((notif) => notif.notificationId === id);
         const notifServerIndex = notifServer.trackedNotifications.values.findIndex((notif) => notif.id + root.idOffset === id);
         if (index !== -1) {
-            root.list.splice(index, 1);
+            const removed = root.list.splice(index, 1)[0];
             notifFileView.setText(stringifyList(root.list));
-            triggerListChange()
+            triggerListChange();
+            if (removed) {
+                if (removed.timer) {
+                    removed.timer.stop();
+                    removed.timer.destroy();
+                }
+                removed.destroy();
+            }
         }
         if (notifServerIndex !== -1) {
             notifServer.trackedNotifications.values[notifServerIndex].dismiss()
@@ -206,12 +213,22 @@ Singleton {
     }
 
     function discardAllNotifications() {
+        const previous = root.list.slice(0);
         root.list = []
         triggerListChange()
         notifFileView.setText(stringifyList(root.list));
         notifServer.trackedNotifications.values.forEach((notif) => {
             notif.dismiss()
         })
+        previous.forEach((notif) => {
+            if (notif) {
+                if (notif.timer) {
+                    notif.timer.stop();
+                    notif.timer.destroy();
+                }
+                notif.destroy();
+            }
+        });
         root.discardAll();
     }
 

@@ -25,14 +25,14 @@ hl.gesture({
     fingers = 4,
     direction = "up",
     action = function()
-        hl.dispatch(hl.dsp.global("quickshell:overviewToggle"))
+        hl.dispatch(hl.dsp.global("quickshell:overviewWorkspacesToggle"))
     end,
 })
 hl.gesture({
     fingers = 4,
     direction = "down",
     action = function()
-        hl.dispatch(hl.dsp.global("quickshell:overviewClose"))
+        hl.dispatch(hl.dsp.global("quickshell:overviewWorkspacesToggle"))
     end,
 })
 
@@ -228,7 +228,7 @@ hl.config({
         swallow_regex = "(foot|ghostty|com\\.mitchellh\\.ghostty|allacritty|Alacritty)",
         on_focus_under_fullscreen = 2,
         allow_session_lock_restore = true,
-        session_lock_xray = true,
+        session_lock_xray = false,
         initial_workspace_tracking = false,
         focus_on_activate = true,
     },

@@ -37,7 +37,9 @@ stow --restow -t "${HOME}" claude
 
 colors_dst="${HOME}/.config/hypr/hyprlock/colors.conf"
 [[ -L "${colors_dst}" ]] && unlink "${colors_dst}"
-sed "s|__HOME__|${HOME}|g" "${PWD}/hypr/hyprlock/colors.conf" > "${colors_dst}"
+if [[ ! -f "${colors_dst}" ]]; then
+    sed "s|__HOME__|${HOME}|g" "${PWD}/hypr/hyprlock/colors.conf" > "${colors_dst}"
+fi
 
 gpu_dst="${HOME}/.config/hypr/hyprland/gpu.lua"
 [[ -L "${gpu_dst}" ]] && unlink "${gpu_dst}"
@@ -62,6 +64,8 @@ fi
 fg_dir="${HOME}/.config/floating-garden"
 fg_template="${PWD}/floating-garden/config.json"
 mkdir -p "${fg_dir}"
-sed "s|__HOME__|${HOME}|g" "${fg_template}" > "${fg_dir}/config.json"
+if [[ ! -f "${fg_dir}/config.json" ]]; then
+    sed "s|__HOME__|${HOME}|g" "${fg_template}" > "${fg_dir}/config.json"
+fi
 
 echo "Dotfiles installed!"

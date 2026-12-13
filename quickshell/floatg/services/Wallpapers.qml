@@ -95,7 +95,9 @@ Singleton {
             if (/^\/*$/.test(validateDirProc.nicePath)) validateDirProc.nicePath = "/";
             validateDirProc.exec([
                 "bash", "-c",
-                `if [ -d "${validateDirProc.nicePath}" ]; then echo dir; elif [ -f "${validateDirProc.nicePath}" ]; then echo file; else echo invalid; fi`
+                "if [ -d \"$1\" ]; then echo dir; elif [ -f \"$1\" ]; then echo file; else echo invalid; fi",
+                "_",
+                validateDirProc.nicePath
             ])
         }
         stdout: StdioCollector {
@@ -151,7 +153,12 @@ Singleton {
         thumbgenProc.running = false
         thumbgenProc.command = [
             "bash", "-c",
-            `${thumbgenScriptPath} --size ${size} --machine_progress -d ${FileUtils.trimFileProtocol(root.directory)} || ${generateThumbnailsMagickScriptPath} --size ${size} -d ${FileUtils.trimFileProtocol(root.directory)}`,
+            "\"$1\" --size \"$2\" --machine_progress -d \"$3\" || \"$4\" --size \"$2\" -d \"$3\"",
+            "_",
+            thumbgenScriptPath,
+            size,
+            FileUtils.trimFileProtocol(root.directory),
+            generateThumbnailsMagickScriptPath
         ]
         // console.log("[Wallpapers] Updating thumbnails with command ", thumbgenProc.command.join(" "))
         root.thumbnailGenerationProgress = 0

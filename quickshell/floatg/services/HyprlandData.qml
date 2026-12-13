@@ -58,12 +58,89 @@ Singleton {
         updateAll();
     }
 
+    Timer {
+        id: windowListDebounce
+        interval: 50
+        onTriggered: root.updateWindowList()
+    }
+
+    Timer {
+        id: workspacesDebounce
+        interval: 50
+        onTriggered: root.updateWorkspaces()
+    }
+
+    Timer {
+        id: monitorsDebounce
+        interval: 50
+        onTriggered: root.updateMonitors()
+    }
+
+    Timer {
+        id: layersDebounce
+        interval: 50
+        onTriggered: root.updateLayers()
+    }
+
     Connections {
         target: Hyprland
 
         function onRawEvent(event) {
-            // console.log("Hyprland raw event:", event.name);
-            updateAll()
+            switch (event.name) {
+            case "openwindow":
+            case "closewindow":
+            case "movewindow":
+            case "movewindowv2":
+            case "windowtitle":
+            case "windowtitlev2":
+            case "activewindow":
+            case "activewindowv2":
+            case "changefloatingmode":
+            case "fullscreen":
+            case "pin":
+            case "urgent":
+            case "moveintogroup":
+            case "moveoutofgroup":
+            case "togglegroup":
+            case "lockgroups":
+                windowListDebounce.restart();
+                break;
+            case "workspace":
+            case "workspacev2":
+            case "createworkspace":
+            case "createworkspacev2":
+            case "destroyworkspace":
+            case "destroyworkspacev2":
+            case "moveworkspace":
+            case "moveworkspacev2":
+            case "renameworkspace":
+            case "activespecial":
+            case "activespecialv2":
+                workspacesDebounce.restart();
+                windowListDebounce.restart();
+                break;
+            case "focusedmon":
+            case "focusedmonv2":
+                monitorsDebounce.restart();
+                workspacesDebounce.restart();
+                break;
+            case "monitoradded":
+            case "monitoraddedv2":
+            case "monitorremoved":
+            case "monitorremovedv2":
+            case "configreloaded":
+                monitorsDebounce.restart();
+                workspacesDebounce.restart();
+                windowListDebounce.restart();
+                layersDebounce.restart();
+                break;
+            case "openlayer":
+            case "closelayer":
+                layersDebounce.restart();
+                break;
+            default:
+                break;
+            }
         }
     }
 

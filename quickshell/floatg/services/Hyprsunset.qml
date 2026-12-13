@@ -1,6 +1,7 @@
 pragma Singleton
 
 import QtQuick
+import qs
 import qs.modules.common
 import Quickshell
 import Quickshell.Io

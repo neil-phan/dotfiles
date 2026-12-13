@@ -87,12 +87,7 @@ Singleton {
     function changePassword(network: WifiAccessPoint, password: string, username = ""): void {
         // TODO: enterprise wifi with username
         network.askingPassword = false;
-        changePasswordProc.exec({
-            "environment": {
-                "PASSWORD": password
-            },
-            "command": ["bash", "-c", `nmcli connection modify ${network.ssid} wifi-sec.psk "$PASSWORD"`]
-        })
+        changePasswordProc.exec(["nmcli", "connection", "modify", "--", network.ssid, "wifi-sec.psk", password]);
     }
 
     Process {
@@ -159,12 +154,18 @@ Singleton {
         updateNetworkStrength.running = true;
     }
 
+    Timer {
+        id: updateDebounceTimer
+        interval: 350
+        onTriggered: root.update()
+    }
+
     Process {
         id: subscriber
         running: true
         command: ["nmcli", "monitor"]
         stdout: SplitParser {
-            onRead: root.update()
+            onRead: updateDebounceTimer.restart()
         }
     }
 

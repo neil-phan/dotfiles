@@ -31,14 +31,14 @@ require("lazy").setup({
 		-- version = "*", -- try installing the latest stable version for plugins that support semver
 	},
 	rocks = {
-		enabled = true,
-		hererocks = true,
+		enabled = false,
+		hererocks = false,
 	},
 	install = { colorscheme = { "tokyonight", "habamax" } },
 	checker = {
-		enabled = true, -- check for plugin updates periodically
-		notify = false, -- notify on update
-	}, -- automatically check for plugin updates
+		enabled = false, -- check for plugin updates manually via :Lazy
+		notify = false,
+	},
 	performance = {
 		rtp = {
 			-- disable some rtp plugins

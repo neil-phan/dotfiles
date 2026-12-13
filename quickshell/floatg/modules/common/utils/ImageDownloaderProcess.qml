@@ -11,14 +11,13 @@ Process {
     required property string filePath;
     required property string sourceUrl;
     property string downloadUserAgent: Config.options?.networking.userAgent ?? ""
-    
-    function processFilePath() {
-        return StringUtils.shellSingleQuoteEscape(FileUtils.trimFileProtocol(filePath));
-    }
 
     running: true
-    command: ["bash", "-c", 
-        `mkdir -p $(dirname '${processFilePath()}'); [ -f '${processFilePath()}' ] || curl -sSL '${sourceUrl}' -o '${processFilePath()}' && file '${processFilePath()}'`
+    command: ["bash", "-c",
+        "mkdir -p \"$(dirname -- \"$1\")\" && { [ -f \"$1\" ] || curl -sSL --proto =https,http -- \"$2\" -o \"$1\"; } && file -- \"$1\"",
+        "_",
+        FileUtils.trimFileProtocol(filePath),
+        sourceUrl
     ]
     stdout: StdioCollector {
         id: imageSizeOutputCollector

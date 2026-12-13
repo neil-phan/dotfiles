@@ -7,7 +7,7 @@ Install packages:
 
 Install configs:
 ```
-./install.sh
+./scripts/install.sh
 ```
 
 Notes:
