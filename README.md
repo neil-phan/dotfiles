@@ -1,6 +1,6 @@
 # dotfiles
 
-Install packages:
+Install packages (auto-detects `desktop` or `laptop`, or pass explicitly):
 ```
 ./scripts/install-packages.sh
 ```

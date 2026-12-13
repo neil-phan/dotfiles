@@ -2,32 +2,52 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-packages_file="${root}/packages.txt"
 
-mapfile -t repo_pkgs < <(awk '
-  BEGIN { section="repo" }
-  /^#/ {
-    if ($0 ~ /AUR packages/) section="aur"
-    else if ($0 ~ /Repo packages/) section="repo"
-    next
-  }
-  NF && section=="repo" { print $1 }
-' "${packages_file}")
+detect_profile() {
+    for d in /sys/class/power_supply/*; do
+        [[ -f "${d}/type" && "$(cat "${d}/type")" == "Battery" ]] || continue
+        [[ -f "${d}/scope" && "$(cat "${d}/scope")" == "Device" ]] && continue
+        echo "laptop"
+        return
+    done
+    echo "desktop"
+}
 
-mapfile -t aur_pkgs < <(awk '
-  BEGIN { section="repo" }
-  /^#/ {
-    if ($0 ~ /AUR packages/) section="aur"
-    else if ($0 ~ /Repo packages/) section="repo"
-    next
-  }
-  NF && section=="aur" { print $1 }
-' "${packages_file}")
+read_section() {
+    local file="$1" target="$2"
+    awk -v target="${target}" '
+      BEGIN { section = "repo" }
+      /^#/ {
+        if ($0 ~ /AUR packages/) section = "aur"
+        else if ($0 ~ /Repo packages/) section = "repo"
+        next
+      }
+      NF && section == target { print $1 }
+    ' "${file}"
+}
+
+profile="${1:-$(detect_profile)}"
+case "${profile}" in
+    desktop|laptop) ;;
+    *)
+        echo "Usage: $0 [desktop|laptop]" >&2
+        exit 1
+        ;;
+esac
+
+echo "Installing packages for profile: ${profile}"
+repo_pkgs=()
+aur_pkgs=()
+for f in "${root}/packages/base.txt" "${root}/packages/${profile}.txt"; do
+    [[ -f "${f}" ]] || continue
+    mapfile -t r < <(read_section "${f}" repo)
+    mapfile -t a < <(read_section "${f}" aur)
+    repo_pkgs+=("${r[@]}")
+    aur_pkgs+=("${a[@]}")
+done
 
 if command -v pacman >/dev/null; then
-    if ((${#repo_pkgs[@]})); then
-        sudo pacman -S --needed "${repo_pkgs[@]}"
-    fi
+    ((${#repo_pkgs[@]})) && sudo pacman -S --needed "${repo_pkgs[@]}"
 else
     echo "pacman not found"
 fi
@@ -40,11 +60,7 @@ elif command -v paru >/dev/null; then
 fi
 
 if [[ -n "${aur_helper}" ]]; then
-    if ((${#aur_pkgs[@]})); then
-        "${aur_helper}" -S --needed "${aur_pkgs[@]}"
-    fi
-else
-    if ((${#aur_pkgs[@]})); then
-        echo "No AUR helper found (yay/paru)"
-    fi
+    ((${#aur_pkgs[@]})) && "${aur_helper}" -S --needed "${aur_pkgs[@]}"
+elif ((${#aur_pkgs[@]})); then
+    echo "No AUR helper found (yay/paru)"
 fi

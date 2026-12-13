@@ -1,0 +1,3 @@
+# Repo packages (laptop)
+brightnessctl
+power-profiles-daemon

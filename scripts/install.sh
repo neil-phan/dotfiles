@@ -54,11 +54,9 @@ else
 fi
 
 scale_dst="${HOME}/.config/hypr/hyprland/scale.lua"
-[[ -L "${scale_dst}" ]] && unlink "${scale_dst}"
 if [[ -f "${PWD}/templates/scale.lua.local" ]]; then
+    [[ -L "${scale_dst}" ]] && unlink "${scale_dst}"
     cp "${PWD}/templates/scale.lua.local" "${scale_dst}"
-else
-    cp "${PWD}/hypr/hyprland/scale.lua" "${scale_dst}"
 fi
 
 fg_dir="${HOME}/.config/floating-garden"

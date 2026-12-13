@@ -1,0 +1,5 @@
+# Repo packages (desktop)
+ddcutil
+libva-nvidia-driver
+ntfs-3g
+usbutils

@@ -32,4 +32,3 @@ singleton Translation 1.0 Translation.qml
 singleton TrayService 1.0 TrayService.qml
 singleton Updates 1.0 Updates.qml
 singleton Wallpapers 1.0 Wallpapers.qml
-singleton Ydotool 1.0 Ydotool.qml

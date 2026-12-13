@@ -254,14 +254,14 @@ hl.define_submap("global", function()
     bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 
     --#! Apps
-    bind("SUPER + Return", hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/launch_first_available.sh \"${TERMINAL}\" \"ghostty\" \"alacritty\" \"wezterm\" \"konsole\" \"kgx\" \"uxterm\" \"xterm\""))
-    bind("SUPER + T", hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/launch_first_available.sh  \"${TERMINAL}\" \"ghostty\" \"alacritty\" \"wezterm\" \"konsole\" \"kgx\" \"uxterm\" \"xterm\""))
-    bind("CTRL + ALT + T", hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/launch_first_available.sh \"${TERMINAL}\" \"ghostty\" \"alacritty\" \"wezterm\" \"konsole\" \"kgx\" \"uxterm\" \"xterm\""))
-    bind("SUPER + E", hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/launch_first_available.sh \"dolphin\" \"nautilus\" \"nemo\" \"thunar\" \"${TERMINAL}\" \"ghostty -e fish -c yazi\""))
-    bind("SUPER + W", hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/launch_first_available.sh \"firefox\" \"google-chrome-stable\" \"zen-browser\"  \"brave\" \"chromium\" \"microsoft-edge-stable\" \"opera\" \"librewolf\""))
-    bind("SUPER + C", hl.dsp.exec_cmd("ghostty -e nvim"))
-    bind("SUPER + X", hl.dsp.exec_cmd("obsidian"))
-    bind("SUPER + I", hl.dsp.exec_cmd("XDG_CURRENT_DESKTOP=gnome ~/.config/hypr/hyprland/scripts/launch_first_available.sh \"qs -p ~/.config/quickshell/$qsConfig/settings.qml\" \"systemsettings\" \"gnome-control-center\" \"better-control\""))
+    bind("SUPER + Return", hl.dsp.exec_cmd("ghostty"), { description = "Terminal" })
+    bind("SUPER + T", hl.dsp.exec_cmd("ghostty"), { description = "Terminal" })
+    bind("CTRL + ALT + T", hl.dsp.exec_cmd("ghostty"), { description = "Terminal" })
+    bind("SUPER + E", hl.dsp.exec_cmd("thunar"), { description = "File manager" })
+    bind("SUPER + W", hl.dsp.exec_cmd("firefox"), { description = "Browser" })
+    bind("SUPER + C", hl.dsp.exec_cmd("ghostty -e nvim"), { description = "Editor" })
+    bind("SUPER + X", hl.dsp.exec_cmd("obsidian"), { description = "Notes" })
+    bind("SUPER + I", hl.dsp.exec_cmd("qs -p ~/.config/quickshell/$qsConfig/settings.qml"), { description = "Settings" })
 
     -- Cursed stuff
     --# Make window not amogus large

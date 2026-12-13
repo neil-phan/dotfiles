@@ -13,3 +13,4 @@ nvim/lazyvim.json
 **/.local/
 **/quickshell/**/states.json
 **/quickshell/**/user/
+templates/*.local

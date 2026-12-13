@@ -49,7 +49,7 @@ Singleton {
             id: configOptionsJsonAdapter
 
             property list<string> enabledPanels: [
-                "floatgBar", "floatgBackground", "floatgCheatsheet", "floatgDock", "floatgLock", "floatgMediaControls", "floatgNotificationPopup", "floatgOnScreenDisplay", "floatgOnScreenKeyboard", "floatgOverlay", "floatgOverview", "floatgPolkit", "floatgScreenCorners", "floatgSessionScreen", "floatgSidebarLeft", "floatgSidebarRight", "floatgVerticalBar", "floatgWallpaperSelector"
+                "floatgBar", "floatgBackground", "floatgCheatsheet", "floatgDock", "floatgLock", "floatgMediaControls", "floatgNotificationPopup", "floatgOnScreenDisplay", "floatgOverlay", "floatgOverview", "floatgPolkit", "floatgScreenCorners", "floatgSessionScreen", "floatgSidebarRight", "floatgVerticalBar", "floatgWallpaperSelector"
             ]
             property string panelFamily: "floatg"
 
@@ -255,7 +255,7 @@ Singleton {
                 property bool pinnedOnStartup: false
                 property bool hoverToReveal: true // When false, only reveals on empty workspace
                 property list<string> pinnedApps: [ // IDs of pinned entries
-                    "org.kde.dolphin", "com.mitchellh.ghostty",]
+                    "thunar", "com.mitchellh.ghostty",]
                 property list<string> ignoredAppRegexes: []
             }
 
@@ -276,7 +276,7 @@ Singleton {
             }
 
             property JsonObject launcher: JsonObject {
-                property list<string> pinnedApps: [ "org.kde.dolphin", "com.mitchellh.ghostty", "cmake-gui"]
+                property list<string> pinnedApps: [ "thunar", "com.mitchellh.ghostty", "cmake-gui"]
             }
 
             property JsonObject light: JsonObject {

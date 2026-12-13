@@ -186,7 +186,7 @@
         "ignoredAppRegexes": [],
         "monochromeIcons": true,
         "pinnedApps": [
-            "org.kde.dolphin",
+            "thunar",
             "com.mitchellh.ghostty"
         ],
         "pinnedOnStartup": false
@@ -200,7 +200,6 @@
         "floatgMediaControls",
         "floatgNotificationPopup",
         "floatgOnScreenDisplay",
-        "floatgOnScreenKeyboard",
         "floatgOverlay",
         "floatgOverview",
         "floatgPolkit",
@@ -230,7 +229,7 @@
     },
     "launcher": {
         "pinnedApps": [
-            "org.kde.dolphin",
+            "thunar",
             "com.mitchellh.ghostty",
             "cmake-gui"
         ]
@@ -260,7 +259,7 @@
             "unlockKeyring": true
         },
         "showLockedText": true,
-        "useHyprlock": false
+        "useHyprlock": true
     },
     "media": {
         "filterDuplicatePlayers": true
@@ -358,7 +357,7 @@
             "valueScroll": true,
             "visualize": false
         },
-        "keepRightSidebarLoaded": true,
+        "keepRightSidebarLoaded": false,
         "quickSliders": {
             "enable": false,
             "showBrightness": true,

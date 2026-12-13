@@ -103,42 +103,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "windowrule-12",
-    match = {
-        class = "^(blueberry\\.py)$",
-    },
-    float = true,
-})
-
-hl.window_rule({
-    name = "windowrule-13",
-    match = {
-        class = "^(guifetch)$",
-    },
-    float = true,
-})
-
-hl.window_rule({
-    name = "windowrule-14",
-    match = {
-        class = "^(pavucontrol)$",
-    },
-    float = true,
-    size = "(monitor_w*0.45) (monitor_h*0.45)",
-    center = true,
-})
-
-hl.window_rule({
-    name = "windowrule-15",
-    match = {
-        class = "^(org.pulseaudio.pavucontrol)$",
-    },
-    float = true,
-    size = "(monitor_w*0.45) (monitor_h*0.45)",
-    center = true,
-})
-
-hl.window_rule({
     name = "windowrule-16",
     match = {
         class = "^(nm-connection-editor)$",
@@ -146,38 +110,6 @@ hl.window_rule({
     float = true,
     size = "(monitor_w*0.45) (monitor_h*0.45)",
     center = true,
-})
-
-hl.window_rule({
-    name = "windowrule-17",
-    match = {
-        class = ".*plasmawindowed.*",
-    },
-    float = true,
-})
-
-hl.window_rule({
-    name = "windowrule-18",
-    match = {
-        class = "kcm_.*",
-    },
-    float = true,
-})
-
-hl.window_rule({
-    name = "windowrule-19",
-    match = {
-        class = ".*bluedevilwizard",
-    },
-    float = true,
-})
-
-hl.window_rule({
-    name = "windowrule-20",
-    match = {
-        title = ".*Welcome",
-    },
-    float = true,
 })
 
 hl.window_rule({
@@ -197,51 +129,12 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "windowrule-23",
-    match = {
-        class = "org.freedesktop.impl.portal.desktop.kde",
-    },
-    float = true,
-    size = "(monitor_w*0.6) (monitor_h*0.65)",
-})
-
-hl.window_rule({
     name = "windowrule-24",
     match = {
         class = "^(Zotero)$",
     },
     float = true,
     size = "(monitor_w*0.45) (monitor_h*0.45)",
-})
-
--- Move
--- kde-material-you-colors spawns a window when changing dark/light theme. This is to make sure it doesn't interfere at all.
-hl.window_rule({
-    name = "windowrule-25",
-    match = {
-        class = "^(plasma-changeicons)$",
-    },
-    float = true,
-    no_initial_focus = true,
-    move = "(999999) (999999)",
-})
-
--- stupid dolphin copy
-hl.window_rule({
-    name = "windowrule-26",
-    match = {
-        title = "^(Copying — Dolphin)$",
-    },
-    move = "(40) (80)",
-})
-
--- Tiling
-hl.window_rule({
-    name = "windowrule-27",
-    match = {
-        class = "^dev\\.warp\\.Warp$",
-    },
-    float = false,
 })
 
 -- Picture-in-Picture
@@ -411,103 +304,6 @@ hl.layer_rule({
     ignore_alpha = 0.69,
 })
 
--- ags
-hl.layer_rule({
-    name = "layerrule-14",
-    match = {
-        namespace = "sideleft.*",
-    },
-    animation = "slide left",
-})
-
-hl.layer_rule({
-    name = "layerrule-15",
-    match = {
-        namespace = "sideright.*",
-    },
-    animation = "slide right",
-})
-
-hl.layer_rule({
-    name = "layerrule-16",
-    match = {
-        namespace = "session[0-9]*",
-    },
-    blur = true,
-})
-
-hl.layer_rule({
-    name = "layerrule-17",
-    match = {
-        namespace = "bar[0-9]*",
-    },
-    blur = true,
-    ignore_alpha = 0.6,
-})
-
-hl.layer_rule({
-    name = "layerrule-18",
-    match = {
-        namespace = "barcorner.*",
-    },
-    blur = true,
-    ignore_alpha = 0.6,
-})
-
-hl.layer_rule({
-    name = "layerrule-19",
-    match = {
-        namespace = "dock[0-9]*",
-    },
-    blur = true,
-    ignore_alpha = 0.6,
-})
-
-hl.layer_rule({
-    name = "layerrule-20",
-    match = {
-        namespace = "overview[0-9]*",
-    },
-    blur = true,
-    ignore_alpha = 0.6,
-})
-
-hl.layer_rule({
-    name = "layerrule-21",
-    match = {
-        namespace = "cheatsheet[0-9]*",
-    },
-    blur = true,
-    ignore_alpha = 0.6,
-})
-
-hl.layer_rule({
-    name = "layerrule-22",
-    match = {
-        namespace = "sideright[0-9]*",
-    },
-    blur = true,
-    ignore_alpha = 0.6,
-})
-
-hl.layer_rule({
-    name = "layerrule-23",
-    match = {
-        namespace = "sideleft[0-9]*",
-    },
-    blur = true,
-    ignore_alpha = 0.6,
-})
-
-hl.layer_rule({
-    name = "layerrule-24",
-    match = {
-        namespace = "osk[0-9]*",
-    },
-    blur = true,
-    ignore_alpha = 0.6,
-})
-
 -- Quickshell
 hl.layer_rule({
     name = "layerrule-25",
@@ -539,14 +335,6 @@ hl.layer_rule({
     name = "layerrule-28",
     match = {
         namespace = "quickshell:cheatsheet",
-    },
-    animation = "slide bottom",
-})
-
-hl.layer_rule({
-    name = "layerrule-29",
-    match = {
-        namespace = "quickshell:dock",
     },
     animation = "slide bottom",
 })
@@ -593,14 +381,6 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
-    name = "layerrule-35",
-    match = {
-        namespace = "quickshell:osk",
-    },
-    animation = "slide bottom",
-})
-
-hl.layer_rule({
     name = "layerrule-36",
     match = {
         namespace = "quickshell:polkit",
@@ -614,13 +394,6 @@ hl.layer_rule({
         namespace = "quickshell:popup",
     },
     xray = false,
-})
-
-hl.layer_rule({
-    name = "layerrule-38",
-    match = {
-        namespace = "quickshell:popup",
-    },
     ignore_alpha = 1,
 })
 
@@ -675,51 +448,11 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
-    name = "layerrule-45",
-    match = {
-        namespace = "quickshell:sidebarLeft",
-    },
-    animation = "slide left",
-})
-
-hl.layer_rule({
-    name = "layerrule-46",
-    match = {
-        namespace = "quickshell:verticalBar",
-    },
-    animation = "slide",
-})
-
-hl.layer_rule({
     name = "layerrule-47",
     match = {
         namespace = "quickshell:wallpaperSelector",
     },
     animation = "slide top",
-})
-
-hl.layer_rule({
-    name = "layerrule-48",
-    match = {
-        namespace = "quickshell:wNotificationCenter",
-    },
-    no_anim = true,
-})
-
-hl.layer_rule({
-    name = "layerrule-49",
-    match = {
-        namespace = "quickshell:wOnScreenDisplay",
-    },
-    no_anim = true,
-})
-
-hl.layer_rule({
-    name = "layerrule-50",
-    match = {
-        namespace = "quickshell:wStartMenu",
-    },
-    no_anim = true,
 })
 
 -- Launchers need to be FAST

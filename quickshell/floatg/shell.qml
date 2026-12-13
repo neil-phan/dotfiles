@@ -15,7 +15,6 @@ import qs.modules.floatg.lock
 import qs.modules.floatg.mediaControls
 import qs.modules.floatg.notificationPopup
 import qs.modules.floatg.onScreenDisplay
-import qs.modules.floatg.onScreenKeyboard
 import qs.modules.floatg.overview
 import qs.modules.floatg.polkit
 import qs.modules.floatg.regionSelector
@@ -57,7 +56,6 @@ ShellRoot {
     PanelLoader { identifier: "floatgMediaControls"; component: MediaControls {} }
     PanelLoader { identifier: "floatgNotificationPopup"; component: NotificationPopup {} }
     PanelLoader { identifier: "floatgOnScreenDisplay"; component: OnScreenDisplay {} }
-    PanelLoader { identifier: "floatgOnScreenKeyboard"; component: OnScreenKeyboard {} }
     PanelLoader { identifier: "floatgOverlay"; component: Overlay {} }
     PanelLoader { identifier: "floatgOverview"; component: Overview {} }
     PanelLoader { identifier: "floatgPolkit"; component: Polkit {} }
@@ -79,7 +77,7 @@ ShellRoot {
     // Panel families
     property list<string> families: ["floatg"]
     property var panelFamilies: ({
-        "floatg": ["floatgBar", "floatgBackground", "floatgCheatsheet", "floatgDock", "floatgLock", "floatgMediaControls", "floatgNotificationPopup", "floatgOnScreenDisplay", "floatgOnScreenKeyboard", "floatgOverlay", "floatgOverview", "floatgPolkit", "floatgRegionSelector", "floatgScreenCorners", "floatgSessionScreen", "floatgSidebarLeft", "floatgSidebarRight", "floatgVerticalBar", "floatgWallpaperSelector"],
+        "floatg": ["floatgBar", "floatgBackground", "floatgCheatsheet", "floatgDock", "floatgLock", "floatgMediaControls", "floatgNotificationPopup", "floatgOnScreenDisplay", "floatgOverlay", "floatgOverview", "floatgPolkit", "floatgRegionSelector", "floatgScreenCorners", "floatgSessionScreen", "floatgSidebarRight", "floatgVerticalBar", "floatgWallpaperSelector"],
     })
     function cyclePanelFamily() {
         const currentIndex = families.indexOf(Config.options.panelFamily)
